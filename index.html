@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA BUSINESS — Premium Corporate Services</title>
+<meta name="description" content="NOVA BUSINESS offers web development, digital marketing, business consulting and graphic design. Demo website with sample content.">
+<meta name="keywords" content="web development, digital marketing, business consulting, graphic design">
+<meta property="og:title" content="NOVA BUSINESS">
+<meta property="og:description" content="Premium web, marketing and consulting services. Demo site with sample content.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1c3d'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+/* NOVA BUSINESS — hallmark stamp v1 */
+/* critique: navy/royal editorial with gold accents, glass header, one clear hero idea per page, no template reflexes */
+:root{
+  --navy:#0b1c3d;--royal:#1e4bd8;--royal-dark:#15399e;--gold:#c9a227;--gold-soft:#e7c65a;
+  --white:#ffffff;--bg:#f6f7fb;--surface:#ffffff;--ink:#13203c;--muted:#5a6478;--border:#e3e7ef;
+  --ok:#1d8a4e;--err:#c0392b;--radius:14px;--shadow:0 10px 30px rgba(11,28,61,.10);
+  --pad:clamp(1rem,4vw,2rem);--wrap:1160px;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font:17px/1.65 var(--font-body);color:var(--ink);background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:var(--royal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.lead{color:var(--muted);max-width:60ch}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--gold);color:var(--navy);padding:.5rem 1rem;z-index:99}
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(11,28,61,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--white)}
+ hdr-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem var(--pad);max-width:var(--wrap);margin:0 auto}
+.logo{font-weight:800;letter-spacing:.02em;color:var(--white);text-decoration:none;font-size:1.15rem}
+.logo b{color:var(--gold-soft)}
+nav.main{display:flex;gap:.4rem;flex-wrap:wrap}
+nav.main a{color:#dbe3f2;text-decoration:none;padding:.55rem .8rem;border-radius:9px;font-size:.95rem}
+nav.main a:hover{color:var(--white);background:rgba(255,255,255,.08)}
+nav.main a.active{color:var(--gold-soft)}
+.auth{display:flex;gap:.5rem;align-items:center}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:var(--white);border-radius:9px;padding:.5rem .7rem;min-height:44px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;justify-content:center;font:inherit;font-weight:600;min-height:44px;padding:.65rem 1.3rem;border:1px solid transparent;border-radius:11px;background:var(--royal);color:var(--white);text-decoration:none;cursor:pointer;transition:background .2s ease-out,transform .2s ease-out,box-shadow .2s ease-out}
+.btn:hover{background:var(--royal-dark);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--gold-soft)}
+.btn.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.5)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);color:var(--white)}
+.btn.dark-ghost{background:transparent;color:var(--royal);border:1px solid var(--royal)}
+.btn.dark-ghost:hover{background:var(--royal);color:var(--white)}
+.btn.sm{min-height:36px;padding:.35rem .8rem;font-size:.9rem}
+.btn.danger{background:var(--err)}
+.btn.danger:hover{background:#a53125}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#14306b 60%,var(--royal-dark) 100%);color:var(--white);padding:clamp(3rem,7vw,5.5rem) 0}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:calc(var(--radius) + 6px);padding:clamp(1.5rem,4vw,3rem);backdrop-filter:blur(6px);max-width:760px}
+.hero p{color:#cfd8ea;font-size:1.12rem;max-width:55ch}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+/* sections + cards */
+section.block{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.sec-head{margin-bottom:1.6rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--royal);background:#e6ecff;border:1px solid #c9d6f7;border-radius:999px;padding:.15rem .7rem;margin-bottom:.5rem}
+.tag.gold{color:#8a6d0f;background:#f7eecf;border-color:#e4d191}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:0 2px 8px rgba(11,28,61,.05);transition:transform .25s ease-out,box-shadow .25s ease-out;min-width:0;overflow-wrap:break-word}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card h3{margin-top:.4rem}
+.icon{width:44px;height:44px;border-radius:11px;background:#e6ecff;color:var(--royal);display:grid;place-items:center}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stat{font-size:2rem;font-weight:800;color:var(--navy);margin:0}
+.quote{font-style:normal;color:var(--ink)}
+.who{color:var(--muted);font-size:.92rem;margin-top:.6rem}
+/* page hero for inner pages */
+.page-hero{background:linear-gradient(135deg,var(--navy),var(--royal-dark));color:var(--white);padding:clamp(2rem,5vw,3.5rem) 0}
+.page-hero p{color:#cfd8ea;max-width:60ch;margin:0}
+/* timeline */
+.timeline{border-left:2px solid var(--border);margin-left:.4rem;padding-left:1.4rem;display:grid;gap:1.2rem}
+.timeline li{list-style:none;position:relative}
+.timeline li::before{content:"";position:absolute;left:-1.85rem;top:.45rem;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--navy)}
+.timeline .when{font-weight:700;color:var(--royal);font-size:.9rem}
+/* forms */
+form{display:grid;gap:1rem;max-width:640px}
+.field{display:grid;gap:.35rem}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;padding:.7rem .85rem;border:1px solid var(--border);border-radius:10px;background:var(--white);color:var(--ink);min-height:44px;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--err);background:#fdf3f2}
+.field .msg{color:var(--err);font-size:.85rem;display:none}
+.field.bad .msg{display:block}
+.form-note{color:var(--muted);font-size:.9rem}
+.success{background:#e9f7ef;border:1px solid #bfe6cd;color:#14532d;border-radius:var(--radius);padding:1.2rem 1.4rem}
+/* tables + dash */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eef1f8;color:var(--navy);font-weight:700}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;border-radius:999px;padding:.15rem .7rem;font-size:.8rem;font-weight:700}
+.b-new{background:#e6ecff;color:var(--royal)}
+.b-progress{background:#fff3d6;color:#8a6d0f}
+.b-done{background:#e9f7ef;color:var(--ok)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.tabs button{background:var(--white);border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:.55rem 1rem;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.kpis{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:1.6rem}
+.kpi{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:1rem 1.2rem}
+.kpi b{display:block;font-size:1.7rem;color:var(--navy)}
+.bars{display:grid;gap:.8rem;max-width:560px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 40px;gap:.6rem;align-items:center;font-size:.92rem}
+.bar-track{background:#e8ecf5;border-radius:999px;height:14px;overflow:hidden}
+.bar-fill{background:var(--royal);height:100%;border-radius:999px;transition:width .6s ease-out}
+.bar-fill.gold{background:var(--gold)}
+/* toast + dialog */
+#toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,150%);background:var(--navy);color:var(--white);padding:.8rem 1.3rem;border-radius:11px;box-shadow:var(--shadow);z-index:80;transition:transform .3s ease-out;max-width:90vw}
+#toast.show{transform:translate(-50%,0)}
+#toast.err{background:var(--err)}
+dialog{border:0;border-radius:var(--radius);padding:0;max-width:640px;width:92vw;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(11,28,61,.55);backdrop-filter:blur(3px)}
+.dlg-in{padding:1.6rem}
+/* footer */
+.site-footer{background:var(--navy);color:#c6d0e4;padding:2.5rem 0 1.5rem;margin-top:2rem}
+.f-grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.site-footer a{color:#dbe3f2;text-decoration:none}
+.site-footer a:hover{color:var(--gold-soft)}
+.f-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+/* animation */
+.fade-in{animation:up .5s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;padding:.8rem;border-top:1px solid rgba(255,255,255,.15)}
+  nav.main.open{display:flex}
+  .auth .btn.ghost{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="site-header">
+  <div class="hdr-in">
+    <a class="logo" href="#/home">NOVA<b>BUSINESS</b></a>
+    <button class="menu-btn" type="button" data-action="nav" aria-label="Toggle menu">Menu</button>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/about" data-nav="about">About Us</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/projects" data-nav="projects">Projects</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+      <span class="auth" id="auth-slot"></span>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="site-footer" id="foot"></footer>
+<dialog id="dlg" aria-label="Details"><div class="dlg-in" id="dlg-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
+var load=function(k,d){try{var v=JSON.parse(localStorage.getItem("nb_"+k));return v==null?d:v}catch(e){return d}};
+var save=function(k,v){localStorage.setItem("nb_"+k,JSON.stringify(v))};
+var toastT;
+function toast(m,type){var t=$("#toast");t.textContent=m;t.className="show"+(type==="err"?" err":"");clearTimeout(toastT);toastT=setTimeout(function(){$("#toast").className=""},2800)}
+function busy(b){var o=b.textContent;b.disabled=true;b.textContent="Working…";return function(){b.disabled=false;b.textContent=o}}
+function fmtDate(ts){return new Date(ts).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
+var ICON={code:'<path d="M8 6 2 12l6 6"/><path d="m16 6 6 6-6 6"/>',mega:'<path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/>',case:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M9 8V5h6v3"/>',pen:'<path d="M17 3l4 4L8 20H4v-4z"/>',check:'<path d="M20 6 9 17l-5-5"/>'};
+function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+"</svg>"}
+
+/* ---------- seed (all Sample data, labelled) ---------- */
+function seed(){
+  if(load("seeded"))return;
+  save("users",[{id:"u-admin",name:"Demo Admin",email:"admin@novabusiness.com",pass:btoa("admin123"),phone:"",role:"admin",joined:Date.now()}]);
+  save("services",[
+    {id:"s1",title:"Web Development",icon:"code",desc:"Fast, accessible websites and web apps built to modern standards, from landing pages to full platforms."},
+    {id:"s2",title:"Digital Marketing",icon:"mega",desc:"Search, social and content campaigns planned around measurable goals. Sample scope shown in this demo."},
+    {id:"s3",title:"Business Consulting",icon:"case",desc:"Strategy, process and growth reviews delivered by senior consultants. Illustrative service description."},
+    {id:"s4",title:"Graphic Design",icon:"pen",desc:"Brand identity, print and digital design with a consistent, premium visual language."}
+  ]);
+  save("projects",[
+    {id:"p1",title:"Northwind Retail Platform",cat:"Web Development",desc:"E-commerce rebuild with a faster checkout.",details:"A full replatform for a retail client: new storefront, headless CMS and a simplified checkout. All figures on this page are Sample placeholders.",client:"Sample client",year:"2024"},
+    {id:"p2",title:"Atlas Growth Campaign",cat:"Digital Marketing",desc:"Search and social campaign with monthly reporting.",details:"A 6-month paid and organic campaign plan with landing pages and conversion tracking. Results shown here are Sample placeholders, not real performance.",client:"Sample client",year:"2024"},
+    {id:"p3",title:"Vertex Strategy Review",cat:"Business Consulting",desc:"Operations and growth assessment for a services firm.",details:"Process mapping, pricing review and a 12-month growth roadmap. Illustrative engagement — Sample content.",client:"Sample client",year:"2023"},
+    {id:"p4",title:"Lumen Brand Identity",cat:"Graphic Design",desc:"Logo system, guidelines and launch assets.",details:"A complete identity refresh: mark, type system, colour palette and templates. Sample project description.",client:"Sample client",year:"2023"},
+    {id:"p5",title:"Harbor Booking Portal",cat:"Web Development",desc:"Reservation portal with availability calendar.",details:"Custom booking flow with admin calendar and email confirmations. Sample project description.",client:"Sample client",year:"2025"},
+    {id:"p6",title:"Field Social Refresh",cat:"Digital Marketing",desc:"Content calendar and creator partnerships.",details:"Editorial calendar, template library and partnership plan. Sample project description.",client:"Sample client",year:"2025"}
+  ]);
+  save("stats",[{label:"Projects delivered",value:"120+"},{label:"Client satisfaction",value:"98%"},{label:"Team specialists",value:"24"},{label:"Years experience",value:"12"}]);
+  save("testimonials",[
+    {name:"Sample Name A",role:"Operations Director, Sample Co.",text:"The team delivered our new site on schedule and kept us informed at every step. Communication was excellent throughout."},
+    {name:"Sample Name B",role:"Marketing Lead, Sample Ltd.",text:"Our campaign launch was well organised, with clear weekly reporting. A reliable, professional partner."},
+    {name:"Sample Name C",role:"Founder, Sample Group",text:"The brand refresh gave us a consistent look across every channel. We are delighted with the result."}
+  ]);
+  save("team",[
+    {name:"Sample Name A",role:"Managing Director"},{name:"Sample Name B",role:"Head of Engineering"},
+    {name:"Sample Name C",role:"Marketing Director"},{name:"Sample Name D",role:"Client Services Lead"}
+  ]);
+  save("requests",[
+    {id:"r1",userId:"u-admin",service:"Web Development",details:"Sample inquiry: quote for a company website rebuild.",status:"New",created:Date.now()-86400000*3}
+  ]);
+  save("messages",[
+    {id:"m1",name:"Sample Visitor",email:"visitor@example.com",subject:"Sample message",text:"This is a sample message so the admin inbox is not empty.",tag:"contact",created:Date.now()-86400000}
+  ]);
+  save("settings",{siteName:"NOVA BUSINESS",email:"hello@example.com",phone:"+00 000 000 0000",whatsapp:"0000000000",address:"1 Sample Street, Sample City (sample placeholder)"});
+  save("seeded",true);
+}
+seed();
+
+/* ---------- state ---------- */
+var custTab="overview",adminTab="overview",projFilter="All",editService=null,editProject=null;
+
+/* ---------- session ---------- */
+function me(){var s=load("session",null);if(!s)return null;return load("users",[]).find(function(u){return u.id===s.userId})||null}
+function login(u){save("session",{userId:u.id});renderHeader()}
+function logout(){localStorage.removeItem("nb_session");renderHeader();toast("You are logged out.");location.hash="#/home";render()}
+
+/* ---------- chrome ---------- */
+function renderHeader(){
+  var u=me(),links=[["home","Home"],["about","About Us"],["services","Services"],["projects","Projects"],["contact","Contact"]].map(function(l){
+    return '<a href="#/'+l[0]+'" data-nav="'+l[0]+'">'+l[1]+"</a>"}).join("");
+  var auth=u
+    ?'<a class="btn gold sm" href="#/'+(u.role==="admin"?"admin":"dashboard")+'">Dashboard</a><button class="btn ghost sm" type="button" data-action="logout">Log out</button>'
+    :'<a class="btn ghost sm" href="#/login">Login</a><a class="btn gold sm" href="#/register">Register</a>';
+  $("#auth-slot").innerHTML=auth;
+  $("#mainnav").querySelectorAll("a[data-nav]").forEach(function(a){a.remove()});
+  $("#mainnav").insertAdjacentHTML("afterbegin",links);
+}
+function renderFooter(){
+  var s=load("settings",{}),u=me();
+  $("#foot").innerHTML='<div class="wrap"><div class="f-grid">'+
+    '<div><h3 style="color:#fff">NOVA<b style="color:var(--gold-soft)">BUSINESS</b></h3><p>Premium corporate services. This is a demo website — all content is Sample data.</p></div>'+
+    '<div><h3 style="color:#fff">Company</h3><p><a href="#/about">About us</a><br><a href="#/services">Services</a><br><a href="#/projects">Projects</a><br><a href="#/contact">Contact</a></p></div>'+
+    '<div><h3 style="color:#fff">Contact (sample placeholders)</h3><p>Email: '+esc(s.email)+'<br>Phone: '+esc(s.phone)+'<br>'+esc(s.address)+"</p></div>"+
+    (u?'<div><h3 style="color:#fff">Account</h3><p><a href="#/'+(u.role==="admin"?"admin":"dashboard")+'">Open dashboard</a></p></div>':"")+
+    '</div><div class="f-bottom"><p>&copy; '+new Date().getFullYear()+" NOVA BUSINESS. Demo site with Sample content.</p><p>Contact details are sample placeholders.</p></div></div>";
+}
+
+/* ---------- views ---------- */
+function heroCard(title,text,cta){
+  return '<section class="hero"><div class="wrap"><div class="hero-card fade-in"><h1>'+esc(title)+'</h1><p>'+esc(text)+'</p><div class="cta">'+cta+"</div></div></div></section>";
+}
+function pageHero(title,text){
+  return '<section class="page-hero"><div class="wrap"><h1>'+esc(title)+"</h1><p>"+esc(text)+"</p></div></section>";
+}
+function vHome(){
+  var s=load("services",[]),p=load("projects",[]),st=load("stats",[]),t=load("testimonials",[]);
+  return heroCard("Grow with a partner that delivers.","Premium web development, digital marketing, consulting and design — planned carefully, built to a high standard. Everything on this page is Sample demo content.",true)+
+  '<a class="btn gold" href="#/services">Explore services</a><a class="btn ghost" href="#/contact">Contact us</a>' && (
+  heroCard("Grow with a partner that delivers.","Premium web development, digital marketing, consulting and design — planned carefully, built to a high standard. Everything on this page is Sample demo content.",
+  '<a class="btn gold" href="#/services">Explore services</a><a class="btn ghost" href="#/contact">Contact us</a>')+
+  '<section class="block"><div class="wrap"><div class="sec-head"><span class="tag gold">Sample</span><h2>Featured services</h2></div><div class="grid">'+
+  s.map(function(x){return '<div class="card fade-in"><div class="icon">'+svg(x.icon)+'</div><h3>'+esc(x.title)+"</h3><p class=\"lead\">"+esc(x.desc)+'</p><a href="#/services">Learn more →</a></div>'}).join("")+
+  '</div></div></section>'+
+  '<section class="block" style="background:var(--surface)"><div class="wrap"><div class="sec-head"><span class="tag gold">Sample figures</span><h2>Statistics</h2><p class="lead">These numbers are sample placeholders for this demo, not real business figures.</p></div><div class="grid">'+
+  st.map(function(x){return '<div class="card"><p class="stat">'+esc(x.value)+"</p><p class=\"lead\">"+esc(x.label)+"</p></div>"}).join("")+
+  '</div></div></section>'+
+  '<section class="block"><div class="wrap"><div class="sec-head"><span class="tag gold">Sample</span><h2>What clients say</h2><p class="lead">Illustrative testimonials with fictional names, shown for layout only.</p></div><div class="grid">'+
+  t.map(function(x){return '<div class="card"><p class="quote">“'+esc(x.text)+'”</p><p class="who">'+esc(x.name)+" — "+esc(x.role)+"</p></div>"}).join("")+
+  '</div></div></section>'+
+  '<section class="block" style="background:var(--surface)"><div class="wrap"><div class="sec-head"><span class="tag gold">Sample projects</span><h2>Latest projects</h2></div><div class="grid">'+
+  p.slice(0,3).map(function(x){return '<div class="card"><span class="tag">'+esc(x.cat)+'</span><h3>'+esc(x.title)+"</h3><p class=\"lead\">"+esc(x.desc)+'</p><a href="#/projects">View projects →</a></div>'}).join("")+
+  '</div><div class="cta" style="margin-top:1.4rem"><a class="btn dark-ghost" href="#/projects">See all projects</a></div></div></section>');
+}
+function vAbout(){
+  return pageHero("About NOVA BUSINESS","A fictional premium corporate services studio used as a complete website demo. All history, people and figures below are Sample content.")+
+  '<section class="block"><div class="wrap"><div class="sec-head"><h2>Who we are</h2></div>'+
+  '<p class="lead">NOVA BUSINESS is a demo brand for a full-service studio: engineering, marketing, consulting and design under one roof. This page exists to show a complete About layout with honest sample content.</p>'+
+  '<div class="grid" style="margin-top:1.6rem"><div class="card"><span class="tag">Mission</span><h3>Our mission</h3><p class="lead">Deliver measurable, well-engineered work that clients can build on for years.</p></div>'+
+  '<div class="card"><span class="tag">Vision</span><h3>Our vision</h3><p class="lead">To be the studio ambitious companies call first — and keep calling.</p></div></div>'+
+  '<div class="sec-head" style="margin-top:2.4rem"><span class="tag gold">Sample history</span><h2>Our history</h2></div>'+
+  '<ul class="timeline"><li><p class="when">2013</p><p class="lead">Founded as a two-person web studio.</p></li><li><p class="when">2017</p><p class="lead">Marketing and consulting practices added.</p></li><li><p class="when">2021</p><p class="lead">Design team formed; full brand services launched.</p></li><li><p class="when">Today</p><p class="lead">A multi-discipline studio serving a range of industries.</p></li></ul>'+
+  '<div class="sec-head" style="margin-top:2.4rem"><span class="tag gold">Sample people</span><h2>Our team</h2><p class="lead">Fictional team profiles shown for layout only.</p></div><div class="grid">'+
+  load("team",[]).map(function(m){return '<div class="card"><div class="icon">'+svg("case")+'</div><h3>'+esc(m.name)+"</h3><p class=\"lead\">"+esc(m.role)+"</p></div>"}).join("")+
+  '</div><div class="sec-head" style="margin-top:2.4rem"><h2>Why choose us</h2></div><div class="grid">'+
+  [["Senior people on every project","Work is planned and reviewed by experienced specialists, not handed off."],["Clear communication","Weekly updates, plain-language reports, one accountable lead."],["Built to last","Modern standards for speed, accessibility and maintainability."]].map(function(x){
+    return '<div class="card"><div class="icon">'+svg("check")+'</div><h3>'+esc(x[0])+"</h3><p class=\"lead\">"+esc(x[1])+"</p></div>"}).join("")+
+  '</div></div></section>';
+}
+function vServices(){
+  var s=load("services",[]),u=me();
+  return pageHero("Services","Four core practices, each delivered end to end. Descriptions below are illustrative Sample content for this demo.")+
+  '<section class="block"><div class="wrap"><div class="grid">'+
+  s.map(function(x){return '<div class="card fade-in"><div class="icon">'+svg(x.icon)+'</div><h3>'+esc(x.title)+"</h3><p class=\"lead\">"+esc(x.desc)+'</p><a class="btn dark-ghost sm" style="margin-top:.6rem" href="#/'+(u?"dashboard":"login")+'" data-request="'+esc(x.title)+'">Request this service</a></div>'}).join("")+
+  '</div><div class="cta" style="margin-top:1.6rem"><a class="btn gold" href="#/contact">Discuss your project</a></div></div></section>';
+}
+function vProjects(){
+  var p=load("projects",[]),cats=["All"].concat(p.map(function(x){return x.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+  var list=projFilter==="All"?p:p.filter(function(x){return x.cat===projFilter});
+  return pageHero("Projects","A portfolio grid with working category filters. Every project below is a Sample placeholder, not a real client engagement.")+
+  '<section class="block"><div class="wrap"><div class="tabs" role="group" aria-label="Filter projects">'+
+  cats.map(function(c){return '<button type="button" class="'+(c===projFilter?"active":"")+'" data-action="pfilter" data-cat="'+esc(c)+'">'+esc(c)+"</button>"}).join("")+
+  '</div><div class="grid">'+list.map(function(x){
+    return '<div class="card fade-in"><span class="tag">'+esc(x.cat)+'</span><h3>'+esc(x.title)+"</h3><p class=\"lead\">"+esc(x.desc)+"</p><p class=\"who\">"+esc(x.client)+" · "+esc(x.year)+'</p><button class="btn dark-ghost sm" type="button" data-action="project" data-id="'+x.id+'">View details</button></div>'}).join("")+
+  (list.length?"":'<p class="lead">No projects in this category yet.</p>')+"</div></div></section>";
+}
+function vContact(){
+  var s=load("settings",{});
+  return pageHero("Contact","Send a message and we will reply promptly. The contact details here are sample placeholders for this demo.")+
+  '<section class="block"><div class="wrap"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">'+
+  '<div><div class="card"><span class="tag gold">Sample placeholders</span><h3>Contact details</h3>'+
+  '<p class="lead"><b>Email:</b> <a href="mailto:'+esc(s.email)+'">'+esc(s.email)+"</a><br><b>Phone:</b> <a href=\"tel:"+esc(s.phone.replace(/[^+\d]/g,""))+'">'+esc(s.phone)+"</a><br><b>Location:</b> "+esc(s.address)+"</p>"+
+  '<a class="btn sm" style="background:#25d366;color:#fff;margin-top:.6rem" href="https://wa.me/'+esc(s.whatsapp)+'" target="_blank" rel="noopener">Chat on WhatsApp (sample number)</a></div>'+
+  '<div class="card" style="margin-top:1rem"><h3>Office hours</h3><p class="lead">Sample schedule: Monday to Friday, 9:00–17:00. Messages sent outside these hours are answered the next working day.</p></div></div>'+
+  '<div class="card"><h3>Send a message</h3><div id="contact-out"></div><form data-form="contact" novalidate>'+
+  fld("Full name","name")+fld("Email address","email","email")+fld("Subject","subject")+
+  '<div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="text" data-req></textarea><span class="msg">Please write a message.</span></div>'+
+  '<button class="btn gold" type="submit">Send message</button><p class="form-note">Demo form — messages are stored only in this browser (localStorage).</p></form></div>'+
+  '</div></div></section>';
+}
+function fld(label,name,type){
+  return '<div class="field"><label for="f-'+name+'">'+esc(label)+'</label><input id="f-'+name+'" name="'+name+'" type="'+(type||"text")+'" data-req autocomplete="'+(name==="email"?"email":"on")+'"><span class="msg">Please enter a valid '+esc(label.toLowerCase())+'.</span></div>';
+}
+function vLogin(){
+  return pageHero("Customer login","Sign in to submit service requests and track their status. This demo stores accounts only in your browser.")+
+  '<section class="block"><div class="wrap"><div class="card" style="max-width:480px">'+flashNote()+'<form data-form="login" novalidate>'+
+  fld("Email address","email","email")+fld("Password","password","password").replace('type="password" data-req','type="password" data-req')+
+  '<button class="btn gold" type="submit">Log in</button></form>'+
+  '<p class="form-note">New here? <a href="#/register">Create an account</a>.<br>Demo admin (Sample): admin@novabusiness.com / admin123</p></div></div></section>';
+}
+function flashNote(){var f=load("flash","");save("flash","");return f?'<div class="success" style="margin-bottom:1rem">'+esc(f)+"</div>":""}
+function vRegister(){
+  return pageHero("Create your account","Register to use the customer dashboard. Demo only — data never leaves this browser.")+
+  '<section class="block"><div class="wrap"><div class="card" style="max-width:480px">'+flashNote()+'<form data-form="register" novalidate>'+
+  fld("Full name","name")+fld("Email address","email","email")+fld("Phone (optional)","phone")+
+  fld("Password","password","password")+fld("Confirm password","confirm","password")+
+  '<button class="btn gold" type="submit">Register</button></form><p class="form-note">Already registered? <a href="#/login">Log in</a>.</p></div></div></section>';
+}
+/* ---------- customer dashboard ---------- */
+function vDash(u){
+  var reqs=load("requests",[]).filter(function(r){return r.userId===u.id});
+  var tabs=[["overview","Overview"],["new","New request"],["requests","My requests"],["support","Support"]];
+  var body="";
+  if(custTab==="overview"){
+    body='<h2>Profile</h2><form data-form="profile" novalidate>'+
+    fld("Full name","name").replace('value=""','value="'+esc(u.name)+'"')+
+    '<div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" data-req value="'+esc(u.name)+'"><span class="msg">Please enter your name.</span></div>'+
+    '<div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" value="'+esc(u.phone||"")+'"></div>'+
+    '<div class="field"><label for="f-email2">Email</label><input id="f-email2" name="email" type="email" data-req value="'+esc(u.email)+'"><span class="msg">Please enter a valid email.</span></div>'+
+    '<button class="btn gold" type="submit">Save changes</button></form>';
+  }else if(custTab==="new"){
+    body='<h2>Submit a service request</h2><div id="req-out"></div><form data-form="request" novalidate>'+
+    '<div class="field"><label for="f-service">Service</label><select id="f-service" name="service" data-req>'+
+    load("services",[]).map(function(s){return '<option>'+esc(s.title)+"</option>"}).join("")+'</select></div>'+
+    '<div class="field"><label for="f-details">Project details</label><textarea id="f-details" data-req placeholder="Goals, timeline, budget range…"></textarea><span class="msg">Please describe your request.</span></div>'+
+    '<button class="btn gold" type="submit">Submit request</button><p class="form-note">Requests are saved in this browser and shown to the demo admin.</p></form>';
+  }else if(custTab==="requests"){
+    body='<h2>My requests</h2>'+(reqs.length?'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Service</th><th>Details</th><th>Status</th></tr></thead><tbody>'+
+    reqs.slice().reverse().map(function(r){return "<tr><td>"+fmtDate(r.created)+"</td><td>"+esc(r.service)+"</td><td>"+esc(r.details)+"</td><td><span class=\"badge "+badge(r.status)+"\">"+esc(r.status)+"</span></td></tr>"}).join("")+"</tbody></table></div>"
+    :'<div class="success">No requests yet. Use <b>New request</b> to submit your first one.</div>');
+  }else{
+    body='<h2>Contact support</h2><div id="sup-out"></div><form data-form="support" novalidate>'+
+    '<div class="field"><label for="f-supsub">Subject</label><input id="f-supsub" data-req name="subject"><span class="msg">Please add a subject.</span></div>'+
+    '<div class="field"><label for="f-suptext">How can we help?</label><textarea id="f-suptext" name="text" data-req></textarea><span class="msg">Please write a message.</span></div>'+
+    '<button class="btn gold" type="submit">Send to support</button></form>';
+  }
+  return pageHero("Customer dashboard","Welcome, "+esc(u.name)+". Manage your profile, requests and support messages. Demo data, stored locally.")+
+  '<section class="block"><div class="wrap"><div class="tabs">'+tabs.map(function(t){return '<button type="button" class="'+(custTab===t[0]?"active":"")+'" data-action="ctab" data-tab="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>"+body+"</div></section>";
+}
+function badge(s){return s==="Completed"?"b-done":s==="In progress"?"b-progress":"b-new"}
+/* ---------- admin ---------- */
+function vAdmin(){
+  var users=load("users",[]).filter(function(u){return u.role!=="admin"}),reqs=load("requests",[]),msgs=load("messages",[]),svcs=load("services",[]),projs=load("projects",[]);
+  var tabs=[["overview","Overview"],["customers","Customers"],["services","Services"],["projects","Projects"],["inquiries","Inquiries"],["messages","Messages"],["analytics","Analytics"],["settings","Settings"]];
+  var body="";
+  if(adminTab==="overview"){
+    var recent=reqs.slice().reverse().slice(0,5);
+    body='<div class="kpis">'+
+    [["Customers",users.length],["Service requests",reqs.length],["Messages",msgs.length],["Services listed",svcs.length]].map(function(k){return '<div class="kpi"><b>'+k[1]+"</b>"+k[0]+"</div>"}).join("")+"</div>"+
+    '<h3>Recent inquiries</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Service</th><th>Status</th></tr></thead><tbody>'+
+    (recent.length?recent.map(function(r){return "<tr><td>"+fmtDate(r.created)+"</td><td>"+esc(r.service)+"</td><td>"+esc(r.status)+"</td></tr>"}).join(""):'<tr><td colspan="3">No inquiries yet.</td></tr>')+"</tbody></table></div>";
+  }else if(adminTab==="customers"){
+    body='<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Requests</th></tr></thead><tbody>'+
+    (users.length?users.map(function(u){return "<tr><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+fmtDate(u.joined)+"</td><td>"+load("requests",[]).filter(function(r){return r.userId===u.id}).length+"</td></tr>"}).join(""):'<tr><td colspan="4">No customers registered yet. Register one via <a href="#/register">the public form</a>.</td></tr>')+"</tbody></table></div>";
+  }else if(adminTab==="services"){
+    var e=editService?svcs.find(function(x){return x.id===editService}):null;
+    body='<h3>'+(e?"Edit service":"Add service")+'</h3><form data-form="service" novalidate>'+
+    '<div class="field"><label for="f-stitle">Title</label><input id="f-stitle" name="title" data-req value="'+esc(e?e.title:"")+'"><span class="msg">Required.</span></div>'+
+    '<div class="field"><label for="f-sdesc">Description</label><textarea id="f-sdesc" name="desc" data-req>'+esc(e?e.desc:"")+'</textarea><span class="msg">Required.</span></div>'+
+    '<button class="btn gold" type="submit">'+(e?"Save changes":"Add service")+"</button> "+(e?'<button class="btn dark-ghost sm" type="button" data-action="cancel-edit-service">Cancel</button>':"")+"</form>"+
+    '<h3 style="margin-top:1.6rem">All services</h3><div class="table-wrap"><table><thead><tr><th>Service</th><th>Actions</th></tr></thead><tbody>'+
+    svcs.map(function(x){return '<tr><td>'+esc(x.title)+'</td><td><button class="btn sm" type="button" data-action="edit-service" data-id="'+x.id+'">Edit</button> <button class="btn danger sm" type="button" data-action="del-service" data-id="'+x.id+'">Delete</button></td></tr>'}).join("")+"</tbody></table></div>";
+  }else if(adminTab==="projects"){
+    var e2=editProject?projs.find(function(x){return x.id===editProject}):null;
+    body='<h3>'+(e2?"Edit project":"Add project")+'</h3><form data-form="project" novalidate>'+
+    '<div class="field"><label for="f-ptitle">Title</label><input id="f-ptitle" name="title" data-req value="'+esc(e2?e2.title:"")+'"><span class="msg">Required.</span></div>'+
+    '<div class="field"><label for="f-pcat">Category</label><input id="f-pcat" name="cat" data-req value="'+esc(e2?e2.cat:"")+'"><span class="msg">Required.</span></div>'+
+    '<div class="field"><label for="f-pdesc">Short description</label><textarea id="f-pdesc" name="desc" data-req>'+esc(e2?e2.desc:"")+'</textarea><span class="msg">Required.</span></div>'+
+    '<div class="field"><label for="f-pdet">Full details</label><textarea id="f-pdet" name="details">'+esc(e2?e2.details:"")+'</textarea></div>'+
+    '<button class="btn gold" type="submit">'+(e2?"Save changes":"Add project")+"</button> "+(e2?'<button class="btn sm" type="button" data-action="cancel-edit-project">Cancel</button>':"")+"</form>"+
+    '<h3 style="margin-top:1.6rem">All projects</h3><div class="table-wrap"><table><thead><tr><th>Project</th><th>Category</th><th>Actions</th></tr></thead><tbody>'+
+    projs.map(function(x){return '<tr><td>'+esc(x.title)+"</td><td>"+esc(x.cat)+'</td><td><button class="btn sm" type="button" data-action="edit-project" data-id="'+x.id+'">Edit</button> <button class="btn danger sm" type="button" data-action="del-project" data-id="'+x.id+'">Delete</button></td></tr>'}).join("")+"</tbody></table></div>";
+  }else if(adminTab==="inquiries"){
+    body='<div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Details</th><th>Status</th></tr></thead><tbody>'+
+    (reqs.length?reqs.slice().reverse().map(function(r){var u2=load("users",[]).find(function(x){return x.id===r.userId});
+      return "<tr><td>"+fmtDate(r.created)+"</td><td>"+esc(u2?u2.name:"Unknown")+"</td><td>"+esc(r.service)+"</td><td>"+esc(r.details)+
+      '</td><td><select data-status="'+r.id+'" aria-label="Update status">'+["New","In progress","Completed"].map(function(s){return '<option'+(s===r.status?" selected":"")+">"+s+"</option>"}).join("")+"</select></td></tr>"}).join(""):'<tr><td colspan="5">No inquiries yet.</td></tr>')+"</tbody></table></div>";
+  }else if(adminTab==="messages"){
+    body='<div class="table-wrap"><table><thead><tr><th>Date</th><th>From</th><th>Subject</th><th>Message</th><th></th></tr></thead><tbody>'+
+    (msgs.length?msgs.slice().reverse().map(function(m){return "<tr><td>"+fmtDate(m.created)+"</td><td>"+esc(m.name)+"<br><small>"+esc(m.email)+"</small></td><td>"+esc(m.subject)+" ("+esc(m.tag)+")</td><td>"+esc(m.text)+'</td><td><button class="btn danger sm" type="button" data-action="del-message" data-id="'+m.id+'">Delete</button></td></tr>'}).join(""):'<tr><td colspan="5">No messages yet.</td></tr>')+"</tbody></table></div>";
+  }else if(adminTab==="analytics"){
+    var counts={};["New","In progress","Completed"].forEach(function(s){counts[s]=reqs.filter(function(r){return r.status===s}).length});
+    var max=Math.max(1,counts["New"],counts["In progress"],counts["Completed"]);
+    body="<h3>Requests by status (demo data)</h3><div class='bars'>"+Object.keys(counts).map(function(k,i){
+      return '<div class="bar-row"><span>'+k+'</span><div class="bar-track"><div class="bar-fill'+(i===2?" gold":"")+'" style="width:'+(counts[k]/max*100)+'%"></div></div><b>'+counts[k]+"</b></div>"}).join("")+"</div>"+
+      '<p class="form-note" style="margin-top:1rem">All figures are computed from this browser’s demo data.</p>';
+  }else{
+    var st=load("settings",{});
+    body='<h3>Site settings (demo)</h3><form data-form="settings" novalidate>'+
+    '<div class="field"><label for="f-setname">Site name</label><input id="f-setname" name="siteName" data-req value="'+esc(st.siteName||"")+'"><span class="msg">Required.</span></div>'+
+    '<div class="field"><label for="f-setemail">Contact email (sample placeholder)</label><input id="f-setemail" name="email" type="email" data-req value="'+esc(st.email||"")+'"><span class="msg">Required.</span></div>'+
+    '<div class="field"><label for="f-setphone">Phone (sample placeholder)</label><input id="f-setphone" name="phone" value="'+esc(st.phone||"")+'"></div>'+
+    '<div class="field"><label for="f-setwa">WhatsApp number, digits only (sample placeholder)</label><input id="f-setwa" name="whatsapp" value="'+esc(st.whatsapp||"")+'"></div>'+
+    '<div class="field"><label for="f-setaddr">Address</label><input id="f-setaddr" name="address" value="'+esc(st.address||"")+'"></div>'+
+    '<button class="btn gold" type="submit">Save settings</button></form>';
+  }
+  return pageHero("Admin dashboard","Demo administration panel. All data below is Sample/local content — label it clearly when showing this to stakeholders.")+
+  '<section class="block"><div class="wrap"><div class="tabs">'+tabs.map(function(t){return '<button type="button" class="'+(adminTab===t[0]?"active":"")+'" data-action="aTab" data-tab="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>"+body+"</div></section>";
+}
+/* ---------- project modal ---------- */
+function openProject(id){
+  var p=load("projects",[]).find(function(x){return x.id===id});if(!p)return;
+  openModal('<span class="tag">'+esc(p.cat)+'</span><h2 style="margin-top:.4rem">'+esc(p.title)+"</h2><p class=\"lead\">"+esc(p.details)+"</p><p class=\"who\">"+esc(p.client)+" · "+esc(p.year)+" · Sample project</p>");
+}
+function openModal(html){$("#dlg-body").innerHTML=html+'<div class="cta" style="margin-top:1.2rem"><button class="btn dark-ghost sm" type="button" data-action="close-dlg">Close</button></div>';$("#dlg").showModal()}
+/* ---------- router ---------- */
+function render(){
+  var u=me(),h=(location.hash.replace(/^#\/?/,"")||"home").split("?")[0],app=$("#app"),html="";
+  if(h==="about")html=vAbout();
+  else if(h==="services")html=vServices();
+  else if(h==="projects")html=vProjects();
+  else if(h==="contact")html=vContact();
+  else if(h==="login")html=u?(location.hash="#/"+(u.role==="admin"?"admin":"dashboard"),""):vLogin();
+  else if(h==="register")html=u?(location.hash="#/dashboard",""):vRegister();
+  else if(h==="dashboard")html=u?(u.role==="admin"&&(location.hash="#/admin"),""):saveFlash("Please log in to open your dashboard.")||vLoginGuard();
+  else if(h==="admin")html=(u&&u.role==="admin")?vAdmin(u):(saveFlash("Admin access requires the demo admin account."),"");
+  else html=vHome();
+  app.innerHTML=html||app.innerHTML;
+  document.title="NOVA BUSINESS — "+h.charAt(0).toUpperCase()+h.slice(1).replace("Dash"," Dashboard");
+  document.querySelectorAll("#mainnav a[data-nav]").forEach(function(a){a.classList.toggle("active",a.dataset.nav===h)});
+  $("#mainnav").classList.remove("open");
+  renderFooter();window.scrollTo(0,0);
+}
+function saveFlash(m){save("flash",m);return ""}
+function vLoginGuard(){return vLogin()}
+/* ---------- forms ---------- */
+function validate(f){
+  var ok=true;
+  f.querySelectorAll("[data-req]").forEach(function(i){
+    var bad=!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value));
+    var w=i.closest(".field");if(w)w.classList.toggle("bad",bad);
+    if(bad)ok=false;
+  });
+  var pw=f.querySelector('[name="password"]'),cf=f.querySelector('[name="confirm"]');
+  if(pw&&cf&&pw.value!==cf.value){cf.closest(".field").classList.add("bad");ok=false;toast("Passwords do not match.","err")}
+  return ok;
+}
+document.addEventListener("submit",function(e){
+  var f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();
+  if(!validate(f)){toast("Please fix the highlighted fields.","err");return}
+  var b=f.querySelector('button[type="submit"]'),done=b?busy(b):function(){};
+  setTimeout(function(){done();handle(k,f)},450);
+});
+function ok(form,sel,msg){var o=$(sel);if(o)o.innerHTML='<div class="success">'+msg+"</div>"}
+function handle(k,f){
+  var d=Object.fromEntries(new FormData(f).entries()),u=me();
+  if(k==="contact"){
+    var m=load("messages",[]);m.push({id:uid(),name:d.name,email:d.email,subject:d.subject,text:d.text,tag:"contact",created:Date.now()});save("messages",m);
+    ok(f,"#contact-out","Thank you, "+esc(d.name)+"! Your message was sent. (Demo: stored in this browser.)");f.reset();toast("Message sent.");
+  }else if(k==="register"){
+    var us=load("users",[]);
+    if(us.some(function(x){return x.email.toLowerCase()===d.email.toLowerCase()})){toast("That email is already registered.","err");return}
+    var nu={id:uid(),name:d.name,email:d.email,pass:btoa(d.password),phone:d.phone||"",role:"customer",joined:Date.now()};
+    us.push(nu);save("users",us);login(nu);toast("Welcome, "+nu.name+"!");location.hash="#/dashboard";
+  }else if(k==="login"){
+    var uu=load("users",[]).find(function(x){return x.email.toLowerCase()===d.email.toLowerCase()&&x.pass===btoa(d.password)});
+    if(!uu){toast("Invalid email or password.","err");return}
+    login(uu);toast("Logged in.");location.hash="#/"+(uu.role==="admin"?"admin":"dashboard");
+  }else if(k==="profile"&&u){
+    var us2=load("users",[]),i=us2.findIndex(function(x){return x.id===u.id});
+    us2[i].name=d.name;us2[i].phone=d.phone||"";us2[i].email=d.email;save("users",us2);toast("Profile updated.");render();
+  }else if(k==="request"&&u){
+    var r=load("requests",[]);r.push({id:uid(),userId:u.id,service:d.service,details:d.details,status:"New",created:Date.now()});save("requests",r);
+    ok(f,"#req-out","Request submitted! You can track its status under <b>My requests</b>.");toast("Request submitted.");custTab("requests");
+  }else if(k==="support"&&u){
+    var m2=load("messages",[]);m2.push({id:uid(),name:u.name,email:u.email,subject:d.subject,text:d.text,tag:"support",created:Date.now()});save("messages",m2);
+    ok(f,"#sup-out","Support message sent. Our (demo) team will get back to you.");toast("Support message sent.");
+  }else if(k==="service"){
+    var sv=load("services",[]);
+    if(editService){var s0=sv.find(function(x){return x.id===editService});s0.title=d.title;s0.desc=d.desc;editService=null}
+    else sv.push({id:uid(),title:d.title,icon:"case",desc:d.desc});
+    save("services",sv);toast("Saved.");render();
+  }else if(k==="project"){
+    var pj=load("projects",[]);
+    if(editProject){var p0=pj.find(function(x){return x.id===editProject});p0.title=d.title;p0.cat=d.cat;p0.desc=d.desc;p0.details=d.details;editProject=null}
+    else pj.push({id:uid(),title:d.title,cat:d.cat,desc:d.desc,details:d.details||"Sample project description.",client:"Sample client",year:String(new Date().getFullYear())});
+    save("projects",pj);toast("Saved.");render();
+  }else if(k==="settings"){
+    save("settings",{siteName:d.siteName,email:d.email,phone:d.phone||"",whatsapp:(d.whatsapp||"").replace(/\D/g,""),address:d.address||""});toast("Settings saved.");render();
+  }
+}
+function custTab(t){custTab=t;location.hash="#/dashboard";render()}
+/* ---------- clicks ---------- */
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-action]");
+  var req=e.target.closest("[data-request]");
+  if(req){if(!me()){saveFlash("Please log in (or register) to request a service.");location.hash="#/login"}return}
+  if(!a)return;
+  var act=a.dataset.action,id=a.dataset.id;
+  if(act==="logout")logout();
+  else if(act==="nav")$("#mainnav").classList.toggle("open");
+  else if(act==="ctab")custTab=a.dataset.tab,render();
+  else if(act==="aTab")adminTab=a.dataset.tab,render();
+  else if(act==="pfilter")projFilter=a.dataset.cat,render();
+  else if(act==="project")openProject(id);
+  else if(act==="close-dlg")$("#dlg").close();
+  else if(act==="edit-service"){editService=id;adminTab="services";render()}
+  else if(act==="cancel-edit-service"){editService=null;render()}
+  else if(act==="del-service"){if(confirm("Delete this service?")){save("services",load("services",[]).filter(function(x){return x.id!==id}));toast("Service deleted.");render()}}
+  else if(act==="edit-project"){editProject=id;adminTab="projects";render()}
+  else if(act==="cancel-edit-project"){editProject=null;render()}
+  else if(act==="del-project"){if(confirm("Delete this project?")){save("projects",load("projects",[]).filter(function(x){return x.id!==id}));toast("Project deleted.");render()}}
+  else if(act==="del-message"){if(confirm("Delete this message?")){save("messages",load("messages",[]).filter(function(x){return x.id!==id}));toast("Message deleted.");render()}}
+});
+document.addEventListener("change",function(e){
+  var id=e.target.dataset.status;if(!id)return;
+  var r=load("requests",[]),x=r.find(function(q){return q.id===id});
+  if(x){x.status=e.target.value;save("requests",r);toast("Status updated.");render()}
+});
+/* ---------- boot ---------- */
+renderHeader();render();
+window.addEventListener("hashchange",render);
+})();
+</script>
+</body>
+</html>
