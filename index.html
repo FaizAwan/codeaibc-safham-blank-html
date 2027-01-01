@@ -352,7 +352,7 @@ function vDash(u){
     body='<h2>Submit a service request</h2><div id="req-out"></div><form data-form="request" novalidate>'+
     '<div class="field"><label for="f-service">Service</label><select id="f-service" name="service" data-req>'+
     load("services",[]).map(function(s){return '<option>'+esc(s.title)+"</option>"}).join("")+'</select></div>'+
-    '<div class="field"><label for="f-details">Project details</label><textarea id="f-details" data-req placeholder="Goals, timeline, budget range…"></textarea><span class="msg">Please describe your request.</span></div>'+
+    '<div class="field"><label for="f-details">Project details</label><textarea id="f-details" name="details" data-req placeholder="Goals, timeline, budget range…"></textarea><span class="msg">Please describe your request.</span></div>'+
     '<button class="btn gold" type="submit">Submit request</button><p class="form-note">Requests are saved in this browser and shown to the demo admin.</p></form>';
   }else if(custTab==="requests"){
     body='<h2>My requests</h2>'+(reqs.length?'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Service</th><th>Details</th><th>Status</th></tr></thead><tbody>'+
@@ -436,23 +436,35 @@ function openModal(html){$("#dlg-body").innerHTML=html+'<div class="cta" style="
 /* ---------- router ---------- */
 function render(){
   var u=me(),h=(location.hash.replace(/^#\/?/,"")||"home").split("?")[0],app=$("#app"),html="";
-  if(h==="about")html=vAbout();
-  else if(h==="services")html=vServices();
-  else if(h==="projects")html=vProjects();
-  else if(h==="contact")html=vContact();
-  else if(h==="login")html=u?(location.hash="#/"+(u.role==="admin"?"admin":"dashboard"),""):vLogin();
-  else if(h==="register")html=u?(location.hash="#/dashboard",""):vRegister();
-  else if(h==="dashboard")html=u?(u.role==="admin"&&(location.hash="#/admin"),""):saveFlash("Please log in to open your dashboard.")||vLoginGuard();
-  else if(h==="admin")html=(u&&u.role==="admin")?vAdmin(u):(saveFlash("Admin access requires the demo admin account."),"");
-  else html=vHome();
-  app.innerHTML=html||app.innerHTML;
+  try{
+    if(h==="about")html=vAbout();
+    else if(h==="services")html=vServices();
+    else if(h==="projects")html=vProjects();
+    else if(h==="contact")html=vContact();
+    else if(h==="login"){if(u){location.hash="#/"+(u.role==="admin"?"admin":"dashboard");return}html=vLogin()}
+    else if(h==="register"){if(u){location.hash="#/dashboard";return}html=vRegister()}
+    else if(h==="dashboard"){
+      if(!u){saveFlash("Please log in to open your dashboard.");html=vLogin()}
+      else if(u.role==="admin"){location.hash="#/admin";return}
+      else html=vDash(u); /* FIX: customer dashboard now actually renders */
+    }
+    else if(h==="admin"){
+      if(u&&u.role==="admin")html=vAdmin();
+      else{saveFlash("Admin access requires the demo admin account.");html=vLogin()}
+    }
+    else html=vHome();
+  }catch(err){
+    /* never leave a blank page: show a readable error instead */
+    html=pageHero("Something went wrong","This demo page hit an unexpected error while rendering.")+
+      '<section class="block"><div class="wrap"><div class="success" style="border-color:#f2c1b8;background:#fdf3f2;color:#7f1d1d"><b>Rendering error:</b> '+esc(err&&err.message?err.message:String(err))+'</div><p class="lead" style="margin-top:1rem">Try reloading the page, or go back to <a href="#/home">the home page</a>. Demo data lives only in this browser.</p></div></section>';
+  }
+  app.innerHTML=html;
   document.title="NOVA BUSINESS — "+h.charAt(0).toUpperCase()+h.slice(1).replace("Dash"," Dashboard");
   document.querySelectorAll("#mainnav a[data-nav]").forEach(function(a){a.classList.toggle("active",a.dataset.nav===h)});
   $("#mainnav").classList.remove("open");
   renderFooter();window.scrollTo(0,0);
 }
 function saveFlash(m){save("flash",m);return ""}
-function vLoginGuard(){return vLogin()}
 /* ---------- forms ---------- */
 function validate(f){
   var ok=true;
@@ -491,7 +503,7 @@ function handle(k,f){
     us2[i].name=d.name;us2[i].phone=d.phone||"";us2[i].email=d.email;save("users",us2);toast("Profile updated.");render();
   }else if(k==="request"&&u){
     var r=load("requests",[]);r.push({id:uid(),userId:u.id,service:d.service,details:d.details,status:"New",created:Date.now()});save("requests",r);
-    ok(f,"#req-out","Request submitted! You can track its status under <b>My requests</b>.");toast("Request submitted.");custTab("requests");
+    ok(f,"#req-out","Request submitted! You can track its status under <b>My requests</b>.");toast("Request submitted.");goCustTab("requests");
   }else if(k==="support"&&u){
     var m2=load("messages",[]);m2.push({id:uid(),name:u.name,email:u.email,subject:d.subject,text:d.text,tag:"support",created:Date.now()});save("messages",m2);
     ok(f,"#sup-out","Support message sent. Our (demo) team will get back to you.");toast("Support message sent.");
@@ -503,13 +515,15 @@ function handle(k,f){
   }else if(k==="project"){
     var pj=load("projects",[]);
     if(editProject){var p0=pj.find(function(x){return x.id===editProject});p0.title=d.title;p0.cat=d.cat;p0.desc=d.desc;p0.details=d.details;editProject=null}
-    else pj.push({id:uid(),title:d.title,cat:d.cat,desc:d.desc,details:d.details||"Sample project description.",client:"Sample client",year:String(new Date().getFullYear())});
+    else pj.push({id:uid(),title:d.title,cat:d.cat,desc=d.desc,details:d.details||"Sample project description.",client:"Sample client",year:String(new Date().getFullYear())});
     save("projects",pj);toast("Saved.");render();
   }else if(k==="settings"){
     save("settings",{siteName:d.siteName,email:d.email,phone:d.phone||"",whatsapp:(d.whatsapp||"").replace(/\D/g,""),address:d.address||""});toast("Settings saved.");render();
   }
 }
-function custTab(t){custTab=t;location.hash="#/dashboard";render()}
+/* FIX: renamed from custTab() — it collided with the custTab state variable,
+   which made custTab(...) throw "not a function" and could corrupt tab state. */
+function goCustTab(t){custTab=t;location.hash="#/dashboard";render()}
 /* ---------- clicks ---------- */
 document.addEventListener("click",function(e){
   var a=e.target.closest("[data-action]");
@@ -519,7 +533,7 @@ document.addEventListener("click",function(e){
   var act=a.dataset.action,id=a.dataset.id;
   if(act==="logout")logout();
   else if(act==="nav")$("#mainnav").classList.toggle("open");
-  else if(act==="ctab")custTab=a.dataset.tab,render();
+  else if(act==="ctab")goCustTab(a.dataset.tab);
   else if(act==="aTab")adminTab=a.dataset.tab,render();
   else if(act==="pfilter")projFilter=a.dataset.cat,render();
   else if(act==="project")openProject(id);
